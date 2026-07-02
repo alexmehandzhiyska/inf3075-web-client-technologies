@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        #rectangle {
+            background-color: red;
+            width: 200px;
+            height: 100px;
+            margin-left: 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id='rectangle' style="margin-bottom: 15px"></div>
+
+    <!-- <button id="left-btn">Left</button> -->
+    <!-- <button id="right-btn">Right</button>  -->
+
+    <script>
+        // X position is initially 0
+        let currentXpos = 0;
+
+        // Select rectangle element
+        const rect = document.getElementById('rectangle');
+
+        // Add event listener - when user clicks on the rectangle, call the function moveRect
+        rect.addEventListener('click', moveRect);
+
+        // Function moves rectangle 100px to the right
+        function moveRect() {
+            currentXpos += 100; // Move by 100 px to the right
+            rect.style.marginLeft = currentXpos + 'px'; // Redraw rectangle
+        }
+    </script>
+</body>
+
+</html>

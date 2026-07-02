@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(function () {
+            $('p').on({
+                click: function () {
+                    $(this).hide();
+                },
+                mouseover: function () {
+                    $(this).css('background-color', 'yellow');
+                },
+                mouseout: function () {
+                    $(this).css('background-color', 'white');
+                },
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <p>This is paragraph 1</p>
+    <p>This is paragraph 2</p>
+    <p>This is paragraph 3</p>
+</body>
+
+</html>

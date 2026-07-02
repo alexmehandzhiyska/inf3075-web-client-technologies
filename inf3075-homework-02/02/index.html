@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        #rectangle {
+            background-color: red;
+            width: 200px;
+            height: 100px;
+            margin-left: 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id='rectangle' style="margin-bottom: 15px"></div>
+
+    <button id="left-btn">Left</button>
+    <button id="right-btn">Right</button> 
+
+    <script>
+        let currentXpos = 0;
+        const rect = document.getElementById('rectangle');
+
+        const leftBtnEl = document.getElementById('left-btn');
+        const rightBtnEl = document.getElementById('right-btn');
+
+        rect.addEventListener('click', moveRect);
+        leftBtnEl.addEventListener('click', left);
+        rightBtnEl.addEventListener('click', right);
+
+        setInterval(moveRect, 2000);
+
+        function moveRect() {
+            currentXpos += 100; // move by 100 px to the right
+            rect.style.marginLeft = currentXpos + 'px'; // redraw rectangle
+        }
+
+        function left() {
+            currentXpos -= 200;
+            rect.style.marginLeft = currentXpos + 'px';
+        }
+
+
+        function right() {
+            currentXpos += 200;
+            rect.style.marginLeft = currentXpos + 'px';
+        }
+    </script>
+</body>
+
+</html>

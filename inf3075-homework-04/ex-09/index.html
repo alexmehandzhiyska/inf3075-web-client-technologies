@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(function () {
+            for (let i = 0; i < 8; i++) {
+                if (i % 2 === 0) {
+                    $('#here').append('<div class="blue"></div>');
+                } else {
+                    $('#here').append('<div class="green"></div>');
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .blue {
+            width: 20px;
+            height: 20px;
+            background-color: blue;
+            display: inline-block;
+        }
+
+        .green {
+            width: 20px;
+            height: 20px;
+            background-color: green;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="here"></div>
+</body>
+
+</html>

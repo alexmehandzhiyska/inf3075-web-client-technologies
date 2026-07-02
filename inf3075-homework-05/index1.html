@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html,
+        body {
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        div {
+            width: 50%;
+            height: 50%;
+            float: left;
+        }
+
+        #div1 {
+            background: #f0f8ff
+        }
+
+        #div2 {}
+
+        #div3 {}
+
+        #div4 {
+            background: #f0f8ff;
+        }
+
+        #para1 {
+            font-size: 20pt;
+        }
+
+        #para2 {
+            font-size: 12pt;
+        }
+    </style>
+
+    <script>
+        window.onload = function () {
+            function getData(url) {
+                return new Promise(function (resolve, reject) {
+                    const xhr = new XMLHttpRequest();
+                    xhr.open("GET", url, true);
+                    xhr.onload = function () {
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            resolve(xhr.response);
+                        } else {
+                            reject("Error: " + xhr.status);
+                        }
+                    };
+                    xhr.onerror = function () {
+                        reject("Network Error");
+                    };
+                    xhr.send();
+                });
+            }
+
+            function loadQuadrant1() {
+                document.getElementById("div1").innerHTML =
+                    '<img src="https://cataas.com/cat?x=' + Math.random() + '" width="100%" height="100%">';
+            }
+
+            function loadQuadrant2() {
+                getData("https://gutendex.com/books/?search=random")
+                    .then(function (response) {
+                        let json = JSON.parse(response);
+                        let txt = json.results[0].title + "\n\n" + json.results[0].authors[0].name;
+                        document.getElementById("para1").innerText = txt;
+                    });
+            }
+
+            function loadQuadrant3() {
+                getData("https://baconipsum.com/api/?type=all-meat&paras=4&format=text")
+                    .then(function (response) {
+                        document.getElementById("para2").innerText = response;
+                    });
+            }
+
+            function loadQuadrant4() {
+                getData("https://dog.ceo/api/breeds/image/random")
+                    .then(function (response) {
+                        let imgUrl = JSON.parse(response).message;
+                        document.getElementById("div4").innerHTML =
+                            '<img src="' + imgUrl + '" width="100%" height="100%">';
+                    });
+            }
+
+            loadQuadrant1();
+            loadQuadrant2();
+            loadQuadrant3();
+            loadQuadrant4();
+
+            document.getElementById("div1").addEventListener("click", loadQuadrant1);
+            document.getElementById("div2").addEventListener("click", loadQuadrant2);
+            document.getElementById("div3").addEventListener("click", loadQuadrant3);
+            document.getElementById("div4").addEventListener("click", loadQuadrant4);
+        };
+    </script>
+</head>
+
+<body>
+    <div id="div1"></div>
+    <div id="div2">
+        <p id="para1"></p>
+    </div>
+    <div id="div3">
+        <p id="para2"></p>
+    </div>
+    <div id="div4"></div>
+</body>
+
+</html>

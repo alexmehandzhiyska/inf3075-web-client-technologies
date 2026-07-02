@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+    <body>
+        <script>
+            // Function to change the background color to a new one
+            function changeBackgroundColor(newColor) {
+                // Get access to the body element
+                let bodyEl = document.querySelector('body');
+
+                // Change the background color to the new one
+                bodyEl.style.backgroundColor = newColor;
+            }
+
+            // Function to manage the color changes
+            function handleTimedBackgroundChanges(callback) {
+                // Call function for color change to green 1 second after the white has shown
+                setTimeout(() => callback('green'), 1000);
+
+                // Call function for color change to green 1.5 second after the green has shown (2.5s in total since the start of the program)
+                setTimeout(() => callback('red'), 2500);
+
+                // Revert back to white 2.5 second after the red has shown (5s in total since the start of the program)
+                setTimeout(() => callback('white'), 5000);
+            }
+
+            handleTimedBackgroundChanges(changeBackgroundColor);
+        </script>
+    </body>
+</html>

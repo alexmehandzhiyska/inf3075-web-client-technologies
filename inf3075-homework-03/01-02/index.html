@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+            // Counter for the image number
+            let counter = 0;
+
+            // Initial left is 50px
+            let left = 50;
+
+            // Function to perform a single movement of the cat
+            function walkCat() {
+                // Get access to the image element
+                let imgEl = document.getElementById('cat');
+                
+                // Update counter to the next image (use modulus for iterative experience)
+                counter = (counter + 1) % 11;
+
+                // Increase the distance on the left
+                left += 10;
+
+                // If after movement, the image overflows horizontally, then refresh left to 50px
+                if (left + imgEl.width > window.innerWidth) {
+                    left = 50;
+                }
+                
+                // Change image source to the one with the updated counter
+                imgEl.src = `cat-walk${counter}.png`;
+
+                // Update the left of the image
+                imgEl.style.left = `${left}px`;
+            }
+
+            // Add event listener to start interval when the web page has been loaded
+            window.addEventListener("load", function() {
+                // Call the walkCat function every 75ms
+                setInterval(walkCat, 1000)
+            });
+        </script>
+    </head>
+    <body>
+        <img src="cat-walk0.png" id="cat" height="210" width="210" style="position: absolute; left: 50px; top: 250px; visibility: visible;" />
+    </body>
+</html>

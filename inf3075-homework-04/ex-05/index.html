@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        // Plain JS code
+        window.addEventListener('load', function() {
+            const firstLiEl = document.querySelector('.list li:first-child');
+            firstLiEl.style.backgroundColor = 'pink';
+        });
+
+        // jQuery code
+        $(function() {
+            $('li:first').css('background-color', 'pink');
+        });
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <ul class="list">
+            <li>Text Here</li>
+            <li>Text Here</li>
+            <li>Text Here</li>
+            <li>Text Here</li>
+            <li>Text Here</li>
+        </ul>
+    </div>
+</body>
+
+</html>

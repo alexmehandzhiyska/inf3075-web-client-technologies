@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+
+    <body style="width: 100vw; height: 100vw; overflow-x: hidden; overflow-y: hidden;">
+        <img src="./images/baloon.jpg" alt="Baloon! Yay! Happiness!" id="baloon-img">
+
+        <script>
+            // Main function for managing the position of the baloon
+            function manageBaloonPosition() {
+                // Get access to image element in order to modify it later
+                const baloonImgEl = document.getElementById('baloon-img');
+
+                // Will work with left and top margin in order to move the baloon - yay!
+                let marginLeft = 0;
+                let marginTop = 0;
+
+                // Call helper function to center the baloon initially
+                centerBaloon();
+
+                // Determine starting direction of movement
+                let currentDirection = generateRandomDirection();
+
+                // Initially the distance traveled in the given direction is 0
+                let directionDistanceTraveled = 0;
+
+                // Make a step every 40 ms (0.04 s)
+                setInterval(oneStep, 40);
+
+                // Helper function for centering the baloon
+                function centerBaloon() {
+                    // Calculate correct margins for centering - find midpoints for width and height and center the baloon image around these midpoints
+                    marginLeft = (window.innerWidth / 2) - (baloonImgEl.clientWidth / 2);
+                    marginTop = (window.innerHeight / 2) - (baloonImgEl.clientHeight / 2);
+
+                    // Set the margins to the values calculated
+                    baloonImgEl.style.marginLeft = marginLeft + 'px';
+                    baloonImgEl.style.marginTop = marginTop + 'px';
+                }
+
+                // Function for moving the baloon
+                function oneStep() {
+                    // Depending on the direction, update the corresponding margin variable by 10 (the step I've chosen)
+                    if (currentDirection === 'up') {
+                        marginTop -= 10;
+                    } else if (currentDirection === 'down') {
+                        marginTop += 10;
+                    } else if (currentDirection === 'left') {
+                        marginLeft -= 10;
+                    } else if (currentDirection === 'right') {
+                        marginLeft += 10;
+                    }
+
+                    // Update the actual marigns of the DOM object for the baloon image
+                    baloonImgEl.style.marginLeft = marginLeft + 'px';
+                    baloonImgEl.style.marginTop = marginTop + 'px';
+
+                    // Note that the baloon has traveled 10px in the current direction
+                    directionDistanceTraveled += 10;
+
+                    // If the total distance in this direction is >= 100, it's time to change direction
+                    if (directionDistanceTraveled >= 100) {
+                        // Generate new random direction
+                        let newDirection = generateRandomDirection();
+
+                        // Make sure we actually pick a different direction, not the same one as before
+                        while (newDirection === currentDirection) {
+                            newDirection = generateRandomDirection();
+                        }
+
+                        // Update the direction we're working with
+                        currentDirection = newDirection;
+
+                        // Distance is reset to 0 because we have a new direction
+                        directionDistanceTraveled = 0;
+                    }
+                }
+            }
+
+            // Helper function to generate random integer between a given min and max index
+            function generateRandomDirection() {
+                // Set up directions in order to pick one at random
+                const directions = ['up', 'down', 'left', 'right'];
+
+                // Generate random integer between 0 and 3 (the indeces of the directions array)
+                const newDirectionIdx = Math.floor(Math.random() * 4);
+
+                // Pick the direction on the randomly selected index and return it
+                return directions[newDirectionIdx];
+            }
+
+            // Call main function for managing baloon position
+            manageBaloonPosition();
+        </script>
+    </body>
+</html>

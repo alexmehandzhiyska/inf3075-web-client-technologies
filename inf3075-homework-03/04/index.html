@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+
+    <body>
+        <script>
+            // Function to generate random integer within a given range - reusable
+            function getRandomInt(min, max) {
+                min = Math.ceil(min);
+                max = Math.floor(max);
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            // Use util function to generate random num between 1 and 9
+            let randNum = getRandomInt(1, 9);
+
+            // Function to handle user's guess
+            function handleGuess() {
+                // Prompt user and read input
+                let chosenNum = Number(prompt('Guess the number: '));
+
+                // At the start of the game, they have no failed attempts
+                let incorrectAttempts = 0;
+
+                // Iterate while their guess is incorrect
+                while (randNum !== chosenNum) {
+                    // Count 1 more incorrect attempt
+                    incorrectAttempts++;
+
+                    // If they reach 3 incorrect attempts, display the correct number and stop the game
+                    if (incorrectAttempts === 3) {
+                        alert(`You couldn't guess the number. The number was ${randNum}`);
+                        return;
+                    }
+
+                    // If still hasn't reached 3 incorrect attempts, re-prompt for new number
+                    chosenNum = Number(prompt('Incorrect guess :(\nTry again: '));
+                }
+
+                // If we got out of the loop, meaning the user guessed the number, congratulate user
+                alert("Yay! You guessed the number! Happiness!");
+            }
+
+            // Call function to prompt and handle user guess from the start
+            handleGuess();
+        </script>
+    </body>
+</html>
